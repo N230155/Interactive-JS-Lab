@@ -1,0 +1,397 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f6f2;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background-color: #24243e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffc857;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.navbar a:hover {
+    color: #ffc857;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 400px;
+    background: linear-gradient(120deg, #24243e, #514b73);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.small-heading {
+    color: #ffc857;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: #ffc857;
+    color: #24243e;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* MAIN SECTIONS */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.section {
+    margin-bottom: 55px;
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading span {
+    color: #b7791f;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #24243e;
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+/* THEORY CARDS */
+
+.theory-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.theory-card h3 {
+    color: #514b73;
+    margin: 20px 0 10px;
+}
+
+.theory-card > h3:first-child {
+    margin-top: 0;
+}
+
+.theory-card p {
+    margin-bottom: 12px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.mini-card {
+    background-color: #f2f0fa;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #8174a9;
+}
+
+.mini-card h3 {
+    color: #39345c;
+    margin-top: 0;
+}
+
+.mini-card p {
+    font-size: 14px;
+}
+
+.mini-card ul {
+    padding-left: 20px;
+}
+
+pre {
+    background-color: #24243e;
+    color: #f5e9c9;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.note {
+    background-color: #fff3d6;
+    border-left: 5px solid #e0a52b;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.theory-list {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+/* DEMO AREA */
+
+.demo-area {
+    background-color: #f2f0fa;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.demo-output {
+    margin-top: 12px;
+    color: #514b73;
+    font-weight: bold;
+}
+
+button {
+    background-color: #514b73;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    margin: 8px 3px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #24243e;
+}
+
+/* FOOD MENU */
+
+.menu-intro {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.menu-intro h3 {
+    color: #514b73;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.food-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+.food-icon {
+    font-size: 55px;
+}
+
+.food-card h3 {
+    color: #24243e;
+    margin: 10px 0;
+}
+
+.food-price {
+    color: #b7791f;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* CART */
+
+.cart-section {
+    margin-top: 45px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.cart-section > h2 {
+    color: #24243e;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 5px;
+}
+
+.cart-item input {
+    width: 55px;
+    padding: 7px;
+}
+
+.bill {
+    background-color: #f2f0fa;
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.bill h3 {
+    color: #514b73;
+    margin-bottom: 15px;
+}
+
+.bill p {
+    margin: 10px 0;
+}
+
+.bill h2 {
+    color: #24243e;
+    border-top: 1px solid #ccc;
+    padding-top: 12px;
+}
+
+#orderOutput {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #24243e;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer h2 {
+    color: #ffc857;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    main {
+        width: 95%;
+    }
+
+    .hero {
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .theory-card {
+        padding: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .cart-item {
+        justify-content: center;
+        text-align: center;
+    }
+
+}
