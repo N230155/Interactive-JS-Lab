@@ -1,258 +1,58 @@
-// ======================================
-// 1. VARIABLES AND FOOD ITEMS
-// ======================================
+// FOOD ITEMS
 
 const foodItems = [
-    { id: 1, name: "Pizza", price: 120, icon: "🍕" },
-    { id: 2, name: "Burger", price: 80, icon: "🍔" },
-    { id: 3, name: "Chicken Biryani", price: 150, icon: "🍗" },
-    { id: 4, name: "Sandwich", price: 60, icon: "🥪" },
-    { id: 5, name: "Ice Cream", price: 50, icon: "🍦" }
+
+    {
+        id: 1,
+        name: "Veg Fried Rice",
+        price: 80,
+        icon: "🍚"
+    },
+
+    {
+        id: 2,
+        name: "Chicken Biryani",
+        price: 150,
+        icon: "🍗"
+    },
+
+    {
+        id: 3,
+        name: "Masala Dosa",
+        price: 60,
+        icon: "🥞"
+    },
+
+    {
+        id: 4,
+        name: "Sandwich",
+        price: 50,
+        icon: "🥪"
+    },
+
+    {
+        id: 5,
+        name: "Fresh Juice",
+        price: 40,
+        icon: "🧃"
+    },
+
+    {
+        id: 6,
+        name: "Pizza",
+        price: 120,
+        icon: "🍕"
+    }
+
 ];
+
+
+// CART ARRAY
 
 let cart = [];
 
-const discountRate = 0.10;
-const gstRate = 0.05;
 
-
-// ======================================
-// 2. SCOPE EXAMPLE
-// ======================================
-
-let college = "ABC College";
-
-function scopeExample() {
-
-    var student = "Rahul";
-
-    if (true) {
-        let age = 20;
-        const course = "CSE";
-
-        console.log(age);
-        console.log(course);
-    }
-
-    console.log(student);
-    console.log(college);
-}
-
-
-// ======================================
-// 3. FUNCTIONS
-// ======================================
-
-// Function declaration
-function add(a, b) {
-    return a + b;
-}
-
-// Function expression
-const subtract = function(a, b) {
-    return a - b;
-};
-
-// Arrow function
-const multiply = (a, b) => a * b;
-
-// Anonymous function
-const divide = function(a, b) {
-    return a / b;
-};
-
-// IIFE
-(function() {
-    console.log("JavaScript Learning Hub Started!");
-})();
-
-
-// ======================================
-// 4. MOUSE EVENTS
-// ======================================
-
-document.getElementById("eventDemoButton")
-.addEventListener("click", function() {
-
-    document.getElementById("eventDemoOutput").innerHTML =
-        "Great! You have successfully triggered a click event.";
-
-});
-
-
-// Other event examples
-document.getElementById("eventDemoButton")
-.addEventListener("dblclick", function() {
-
-    console.log("Double click event occurred.");
-
-});
-
-document.getElementById("eventDemoButton")
-.addEventListener("mouseover", function() {
-
-    this.style.backgroundColor = "#b7791f";
-
-});
-
-document.getElementById("eventDemoButton")
-.addEventListener("mouseout", function() {
-
-    this.style.backgroundColor = "#514b73";
-
-});
-
-
-// Keyboard event example
-document.addEventListener("keydown", function(event) {
-
-    console.log("Key pressed: " + event.key);
-
-});
-
-
-// Window events
-window.addEventListener("load", function() {
-
-    console.log("Page loaded successfully.");
-
-});
-
-window.addEventListener("resize", function() {
-
-    console.log("Window resized.");
-
-});
-
-window.addEventListener("scroll", function() {
-
-    console.log("Page scrolling.");
-
-});
-
-
-// ======================================
-// 5. EVENT HANDLING
-// ======================================
-
-// Inline event handling is demonstrated
-// by the popup and food menu buttons in HTML.
-
-// DOM event property
-const demoButton = document.getElementById("eventDemoButton");
-
-demoButton.onclick = function() {
-
-    console.log("DOM event property executed.");
-
-};
-
-
-// addEventListener example
-function showMessage() {
-
-    console.log("Event listener executed.");
-
-}
-
-demoButton.addEventListener("click", showMessage);
-
-
-// removeEventListener example
-function removeDemoListener() {
-
-    demoButton.removeEventListener("click", showMessage);
-
-    console.log("Event listener removed.");
-
-}
-
-
-// Programmatically triggering a click
-// Example: demoButton.click();
-
-// dispatchEvent example
-const sampleEvent = new Event("customExample");
-
-document.addEventListener("customExample", function() {
-
-    console.log("Custom event was triggered.");
-
-});
-
-document.dispatchEvent(sampleEvent);
-
-
-// CustomEvent example
-const foodEvent = new CustomEvent("foodSelected", {
-
-    detail: {
-        foodName: "Pizza"
-    }
-
-});
-
-document.addEventListener("foodSelected", function(event) {
-
-    console.log("Selected food: " + event.detail.foodName);
-
-});
-
-document.dispatchEvent(foodEvent);
-
-
-// ======================================
-// 6. POPUP BOXES
-// ======================================
-
-function showAlert() {
-
-    alert("Welcome to JavaScript Learning Hub!");
-
-}
-
-
-function showConfirm() {
-
-    let answer = confirm("Do you want to continue?");
-
-    if (answer) {
-
-        document.getElementById("popupOutput").innerHTML =
-            "You clicked OK!";
-
-    } else {
-
-        document.getElementById("popupOutput").innerHTML =
-            "You clicked Cancel!";
-
-    }
-
-}
-
-
-function showPrompt() {
-
-    let name = prompt("Enter your name:");
-
-    if (name !== null && name.trim() !== "") {
-
-        document.getElementById("popupOutput").innerHTML =
-            "Welcome " + name + "!";
-
-    } else {
-
-        document.getElementById("popupOutput").innerHTML =
-            "No name entered.";
-
-    }
-
-}
-
-
-// ======================================
-// 7. DISPLAY FOOD ITEMS
-// ======================================
+// DISPLAY FOOD ITEMS
 
 function displayFood() {
 
@@ -272,6 +72,8 @@ function displayFood() {
 
                 <h3>${food.name}</h3>
 
+                <p>Fresh and delicious food</p>
+
                 <p class="food-price">
                     ₹${food.price}
                 </p>
@@ -289,9 +91,7 @@ function displayFood() {
 }
 
 
-// ======================================
-// 8. ADD TO CART
-// ======================================
+// ADD TO CART
 
 function addToCart(id) {
 
@@ -329,25 +129,24 @@ function addToCart(id) {
 }
 
 
-// ======================================
-// 9. DISPLAY CART
-// ======================================
+// DISPLAY CART
 
 function displayCart() {
 
-    let cartDiv = document.getElementById("cart");
+    let cartItems = document.getElementById("cartItems");
 
-    cartDiv.innerHTML = "";
+    cartItems.innerHTML = "";
 
     if (cart.length === 0) {
 
-        cartDiv.innerHTML = "Your cart is empty.";
+        cartItems.innerHTML =
+            '<p class="empty-cart">Your cart is empty.</p>';
 
     }
 
     cart.forEach(function(item) {
 
-        cartDiv.innerHTML += `
+        cartItems.innerHTML += `
 
             <div class="cart-item">
 
@@ -355,17 +154,28 @@ function displayCart() {
 
                 <div>
 
-                    <button onclick="decrease(${item.id})">-</button>
+                    <button onclick="decreaseQuantity(${item.id})">
+                        -
+                    </button>
 
-                    ${item.quantity}
+                    <input
+                        type="number"
+                        min="1"
+                        value="${item.quantity}"
+                        onchange="changeQuantity(${item.id}, this.value)"
+                    >
 
-                    <button onclick="increase(${item.id})">+</button>
+                    <button onclick="increaseQuantity(${item.id})">
+                        +
+                    </button>
 
                 </div>
 
                 <b>₹${item.price * item.quantity}</b>
 
-                <button onclick="removeItem(${item.id})">
+                <button
+                    class="remove-btn"
+                    onclick="removeItem(${item.id})">
                     Remove
                 </button>
 
@@ -380,11 +190,9 @@ function displayCart() {
 }
 
 
-// ======================================
-// 10. QUANTITY CONTROLS
-// ======================================
+// INCREASE QUANTITY
 
-function increase(id) {
+function increaseQuantity(id) {
 
     let item = cart.find(function(food) {
 
@@ -399,7 +207,9 @@ function increase(id) {
 }
 
 
-function decrease(id) {
+// DECREASE QUANTITY
+
+function decreaseQuantity(id) {
 
     let item = cart.find(function(food) {
 
@@ -414,6 +224,7 @@ function decrease(id) {
     } else {
 
         removeItem(id);
+
         return;
 
     }
@@ -423,9 +234,34 @@ function decrease(id) {
 }
 
 
-// ======================================
-// 11. REMOVE ITEM
-// ======================================
+// CHANGE QUANTITY
+
+function changeQuantity(id, value) {
+
+    let item = cart.find(function(food) {
+
+        return food.id === id;
+
+    });
+
+    let quantity = parseInt(value);
+
+    if (!Number.isNaN(quantity) && quantity >= 1) {
+
+        item.quantity = quantity;
+
+    } else {
+
+        item.quantity = 1;
+
+    }
+
+    displayCart();
+
+}
+
+
+// REMOVE ITEM
 
 function removeItem(id) {
 
@@ -440,11 +276,8 @@ function removeItem(id) {
 }
 
 
-// ======================================
-// 12. BILL CALCULATION
-// ======================================
+// CALCULATE SUBTOTAL
 
-// Calculate subtotal
 function calculateSubtotal() {
 
     let subtotal = 0;
@@ -460,23 +293,26 @@ function calculateSubtotal() {
 }
 
 
-// Calculate discount using arrow function
+// CALCULATE DISCOUNT
+
 const calculateDiscount = (amount) => {
 
-    return amount * discountRate;
+    return amount * 0.10;
 
 };
 
 
-// Calculate GST using function expression
+// CALCULATE GST
+
 const calculateGST = function(amount) {
 
-    return amount * gstRate;
+    return amount * 0.05;
 
 };
 
 
-// Calculate final bill
+// CALCULATE FINAL BILL
+
 function calculateBill() {
 
     let subtotal = calculateSubtotal();
@@ -504,9 +340,7 @@ function calculateBill() {
 }
 
 
-// ======================================
-// 13. PLACE ORDER
-// ======================================
+// PLACE ORDER
 
 function placeOrder() {
 
@@ -518,7 +352,7 @@ function placeOrder() {
 
     }
 
-    let answer = confirm("Are you sure you want to place the order?");
+    let answer = confirm("Are you sure you want to place your order?");
 
     if (answer) {
 
@@ -541,20 +375,10 @@ function placeOrder() {
         );
 
         document.getElementById("orderOutput").innerHTML =
-            "Order placed successfully! Customer: " +
-            name + " | Total Amount: ₹" + finalAmount;
 
-        // Custom event after placing order
-        const orderEvent = new CustomEvent("orderPlaced", {
-
-            detail: {
-                customerName: name,
-                amount: finalAmount
-            }
-
-        });
-
-        document.dispatchEvent(orderEvent);
+            "Order placed successfully! " +
+            "Customer: " + name +
+            " | Total Amount: ₹" + finalAmount;
 
         cart = [];
 
@@ -565,22 +389,8 @@ function placeOrder() {
 }
 
 
-// Listen to custom order event
-document.addEventListener("orderPlaced", function(event) {
-
-    console.log("Order placed by: " + event.detail.customerName);
-
-    console.log("Total amount: ₹" + event.detail.amount);
-
-});
-
-
-// ======================================
-// 14. INITIALIZE APPLICATION
-// ======================================
+// INITIAL DISPLAY
 
 displayFood();
 
 displayCart();
-
-console.log("Food Menu Application Loaded!");
