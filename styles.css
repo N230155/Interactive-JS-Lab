@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -52,11 +53,7 @@ body {
 
 .hero {
     min-height: 420px;
-    background: linear-gradient(
-        120deg,
-        #263b36,
-        #527568
-    );
+    background: linear-gradient(120deg, #263b36, #527568);
     color: white;
     display: flex;
     align-items: center;
@@ -98,7 +95,7 @@ body {
 
 section {
     padding: 65px 7%;
-    scroll-margin-top: 65px;
+    scroll-margin-top: 75px;
 }
 
 .section-heading {
@@ -116,9 +113,9 @@ section {
     color: #777;
 }
 
-/* FOOD CARDS */
+/* FOOD MENU */
 
-.food-container {
+.food-menu {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 25px;
@@ -129,7 +126,7 @@ section {
     border-radius: 12px;
     overflow: hidden;
     text-align: center;
-    padding: 25px 18px;
+    padding: 15px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     transition: 0.3s;
 }
@@ -138,25 +135,24 @@ section {
     transform: translateY(-6px);
 }
 
-.food-icon {
-    font-size: 65px;
-    margin-bottom: 12px;
+.food-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
 }
 
 .food-card h3 {
     color: #263b36;
-    margin-bottom: 10px;
+    margin: 15px 0 10px;
 }
 
 .food-card p {
-    color: #777;
-    margin-bottom: 12px;
-}
-
-.food-price {
-    color: #b7791f !important;
+    color: #b7791f;
     font-size: 20px;
     font-weight: bold;
+    margin-bottom: 12px;
 }
 
 button {
@@ -326,4 +322,36 @@ footer p {
         text-align: center;
     }
 
+}
+#typewriter {
+    color: #b7791f;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#typewriter::after {
+    content: "";
+}
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: #263b36;
+    min-height: 400px;
+}
+
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 100px 40px;
+    color: white;
+    text-align: center;
 }

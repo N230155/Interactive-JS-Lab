@@ -1,3 +1,4 @@
+
 // FOOD ITEMS
 
 const foodItems = [
@@ -6,42 +7,42 @@ const foodItems = [
         id: 1,
         name: "Veg Fried Rice",
         price: 80,
-        icon: "🍚"
+        image: "assets/vegfriedrice.webp"
     },
 
     {
         id: 2,
         name: "Chicken Biryani",
         price: 150,
-        icon: "🍗"
+        image: "assets/biryani.jpg"
     },
 
     {
         id: 3,
         name: "Masala Dosa",
         price: 60,
-        icon: "🥞"
+        image: "assets/masaladosa.jpg"
     },
 
     {
         id: 4,
         name: "Sandwich",
         price: 50,
-        icon: "🥪"
+        image: "assets/sandwich.jpg"
     },
 
     {
         id: 5,
         name: "Fresh Juice",
         price: 40,
-        icon: "🧃"
+        image: "assets/juice.jpg"
     },
 
     {
         id: 6,
         name: "Pizza",
         price: 120,
-        icon: "🍕"
+        image: "assets/pizza.jpg"
     }
 
 ];
@@ -56,36 +57,37 @@ let cart = [];
 
 function displayFood() {
 
-    let menu = document.getElementById("foodMenu");
+    const foodMenu = document.getElementById("foodMenu");
 
-    menu.innerHTML = "";
+    foodMenu.innerHTML = "";
 
-    foodItems.forEach(function(food) {
+    foodItems.forEach(item => {
 
-        menu.innerHTML += `
+        foodMenu.innerHTML += `
+            <div class="food-card" data-tilt>
 
-            <div class="food-card">
+                <img src="${item.image}" alt="${item.name}">
 
-                <div class="food-icon">
-                    ${food.icon}
-                </div>
+                <h3>${item.name}</h3>
 
-                <h3>${food.name}</h3>
+                <p>₹${item.price}</p>
 
-                <p>Fresh and delicious food</p>
-
-                <p class="food-price">
-                    ₹${food.price}
-                </p>
-
-                <button onclick="addToCart(${food.id})">
+                <button onclick="addToCart(${item.id})">
                     Add to Cart
                 </button>
 
             </div>
-
         `;
 
+    });
+
+    // VANILLA TILT INITIALIZATION
+
+    VanillaTilt.init(document.querySelectorAll(".food-card"), {
+        max: 15,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.3
     });
 
 }
@@ -96,15 +98,11 @@ function displayFood() {
 function addToCart(id) {
 
     let food = foodItems.find(function(item) {
-
         return item.id === id;
-
     });
 
     let existingItem = cart.find(function(item) {
-
         return item.id === id;
-
     });
 
     if (existingItem) {
@@ -114,12 +112,10 @@ function addToCart(id) {
     } else {
 
         cart.push({
-
             id: food.id,
             name: food.name,
             price: food.price,
             quantity: 1
-
         });
 
     }
@@ -195,9 +191,7 @@ function displayCart() {
 function increaseQuantity(id) {
 
     let item = cart.find(function(food) {
-
         return food.id === id;
-
     });
 
     item.quantity++;
@@ -212,9 +206,7 @@ function increaseQuantity(id) {
 function decreaseQuantity(id) {
 
     let item = cart.find(function(food) {
-
         return food.id === id;
-
     });
 
     if (item.quantity > 1) {
@@ -239,9 +231,7 @@ function decreaseQuantity(id) {
 function changeQuantity(id, value) {
 
     let item = cart.find(function(food) {
-
         return food.id === id;
-
     });
 
     let quantity = parseInt(value);
@@ -266,9 +256,7 @@ function changeQuantity(id, value) {
 function removeItem(id) {
 
     cart = cart.filter(function(item) {
-
         return item.id !== id;
-
     });
 
     displayCart();
@@ -283,9 +271,7 @@ function calculateSubtotal() {
     let subtotal = 0;
 
     cart.forEach(function(item) {
-
         subtotal += item.price * item.quantity;
-
     });
 
     return subtotal;
@@ -394,3 +380,106 @@ function placeOrder() {
 displayFood();
 
 displayCart();
+// TYPEWRITER.JS ANIMATION
+
+const typewriter = new Typewriter("#typewriter", {
+    loop: true,
+    delay: 70,
+    deleteSpeed: 40
+});
+
+typewriter
+    
+
+    .typeString("Order Your Favourite Food!")
+    .pauseFor(1500)
+    .deleteAll()
+
+    .typeString("Fresh Food, Happy Campus!")
+    .pauseFor(1500)
+    .deleteAll()
+
+    .start();
+// PARTICLES.JS ANIMATION
+
+particlesJS("particles-js", {
+
+    "particles": {
+
+        "number": {
+            "value": 60,
+            "density": {
+                "enable": true,
+                "value_area": 800
+            }
+        },
+
+        "color": {
+            "value": "#00bcd4"
+        },
+
+        "shape": {
+            "type": "circle"
+        },
+
+        "opacity": {
+            "value": 0.6
+        },
+
+        "size": {
+            "value": 3,
+            "random": true
+        },
+
+        "line_linked": {
+            "enable": true,
+            "distance": 150,
+            "color": "#00bcd4",
+            "opacity": 0.4,
+            "width": 1
+        },
+
+        "move": {
+            "enable": true,
+            "speed": 3,
+            "direction": "none",
+            "random": false,
+            "straight": false,
+            "out_mode": "out"
+        }
+    },
+
+    "interactivity": {
+
+        "detect_on": "canvas",
+
+        "events": {
+
+            "onhover": {
+                "enable": true,
+                "mode": "repulse"
+            },
+
+            "onclick": {
+                "enable": true,
+                "mode": "push"
+            },
+
+            "resize": true
+        },
+
+        "modes": {
+
+            "repulse": {
+                "distance": 100
+            },
+
+            "push": {
+                "particles_nb": 4
+            }
+        }
+    },
+
+    "retina_detect": true
+
+});

@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Campus Canteen Ordering System</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -11,7 +14,7 @@
 
     <!-- NAVBAR -->
     <nav class="navbar">
-        <h2>Campus Canteen</h2>
+        <h2>Thindi point</h2>
 
         <ul>
             <li><a href="#home">Home</a></li>
@@ -20,11 +23,13 @@
         </ul>
     </nav>
 
-
     <!-- HOME SECTION -->
     <header id="home" class="hero">
-        <div class="hero-content">
-            <h1>Welcome to Campus Canteen</h1>
+        <div id="particles-js"></div>
+        <div class="hero-content" >
+
+            <h1>Welcome to Thindi point</h1>
+            <h2> <span id="typewriter"> </span></h2> 
 
             <p>
                 Delicious food, affordable prices and easy ordering.
@@ -32,23 +37,26 @@
             </p>
 
             <a href="#menu" class="order-btn">Order Now</a>
+
         </div>
     </header>
 
-
     <!-- MENU SECTION -->
     <section id="menu">
-        <div class="section-heading">
+
+
+        <div class="section-heading" >
             <h1>Our Food Menu</h1>
             <p>Choose your favourite food and enjoy your meal.</p>
         </div>
 
-        <div class="food-container" id="foodMenu"></div>
-    </section>
+        <div class="food-menu" id="foodMenu"></div>
 
+    </section>
 
     <!-- CART SECTION -->
     <section id="cart">
+
         <div class="section-heading">
             <h1>My Shopping Cart</h1>
             <p>Review your selected food items.</p>
@@ -61,6 +69,7 @@
             </div>
 
             <div class="bill">
+
                 <h2>Bill Summary</h2>
 
                 <p>
@@ -86,23 +95,31 @@
                 <button onclick="placeOrder()" class="place-order">
                     Place Order
                 </button>
+
             </div>
 
             <p id="orderOutput"></p>
 
         </div>
-    </section>
 
+    </section>
 
     <!-- FOOTER -->
     <footer>
-        <h2>Campus Canteen</h2>
+
+        <h2>thindi point</h2>
+
         <p>Good Food, Great Mood!</p>
+
         <p>&copy; 2026 Campus Canteen. All Rights Reserved.</p>
+
     </footer>
-
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+  <script src="https://unpkg.com/typewriter-effect@3/dist/core.js"></script>
     <script src="script.js"></script>
+  
 
 </body>
 </html>
